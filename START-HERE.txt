@@ -1,0 +1,44 @@
+FINORA    |    Client handover
+
+1. TRAINING FIRST
+   Start MySQL in XAMPP. Open Practice.bat. Sign in with the separate practice password printed on the first run. Look for the yellow Practice mode banner.
+   Read docs/Finora-Test-Guide.pdf. Use docs/Demo-Proof.pdf for the exercise.
+   Training data persists in finora_practice. Use fresh mobile numbers and receipt references for repeat tests.
+   For practice password recovery only, open PowerShell in this folder, set the practice DSN with your own local MySQL port, run the command, then close that PowerShell window.
+   $env:CRM_DSN='mysql:host=127.0.0.1;port=3307;dbname=finora_practice;charset=utf8mb4'
+   C:\xampp\php\php.exe recover-admin.php admin@finora.local
+
+2. LOCAL OFFICE
+   Run-Finora.bat connects to finora. Back up the previous installation before switching. Close the old server before starting the new one. Keep the project outside htdocs.
+
+3. MAIN DOMAIN
+   Read hosting/DEPLOY-HINGLISH.md before upload. Use ONLY hosting/public_html for web files and hosting/finora-private as a sibling outside the web root. Do not upload this whole ZIP into public_html.
+   Do not import trial data. Create-Import.bat is for a fresh and empty hosting database only.
+   Configure local and hosted settings.php separately. The two folders are independent copies.
+
+4. HELP
+   Workflow guide in the sidebar links to each section. Full operations guide and acceptance checklist are inside docs. Preview.html is an offline sample, not a login page.
+
+FINORA | XAMPP port detection included
+
+Extract into a separate folder outside htdocs. Start MySQL in XAMPP.
+Run-Finora.bat and Start-Windows.bat both run the updated launcher.
+Open the exact URL printed in the terminal. Port 8080 is preferred.
+MySQL port comes from [mysqld] in C:\xampp\mysql\bin\my.ini.
+To override it in PowerShell, set $env:FINORA_PORT="3307" before launching.
+The Windows launcher targets the local finora database. Use manual installation for custom DSNs.
+Existing installations keep their password. Back up your database before upgrades.
+
+FINORA   |   Windows local installation
+
+1. Extract the full Finora folder outside htdocs. Keep all files together.
+2. Start MySQL in XAMPP. Use PHP 8.1+ with pdo_mysql and fileinfo.
+3. Open Run-Finora.bat. Keep the terminal open.
+4. Save the first-run password and open http://127.0.0.1:8080
+5. Sign in as admin@finora.local. Change the password under My account.
+
+Preview.html contains sample data only. It cannot save real records.
+Read docs/Finora-Client-Guide.pdf for the complete Hinglish walkthrough.
+Read README.md for server setup and the upgrade path.
+Run tests/check.php with PHP CLI after installation to check ledger totals.
+Never publish the whole project directory. Only public/ is the web root.
